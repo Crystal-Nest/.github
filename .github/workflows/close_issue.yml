@@ -4,6 +4,7 @@ on:
 
 jobs:
   close-issues:
+    if: github.event.repository.name != 'internal-organization'
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -13,19 +14,17 @@ jobs:
         with:
           remove-stale-when-updated: true
           ignore-updates: false
-          days-before-close: 14
+          only-labels: "waiting for author"
           days-before-issue-stale: 14
-          exempt-issue-labels: "pending,other mod"
+          days-before-issue-close: 14
           stale-issue-label: "stale"
-          close-issue-label: "wontfix"
           close-issue-reason: "not_planned"
-          stale-issue-message: "This issue is stale because it has been open for 14 days with no activity. In 14 days it is going to be closed."
-          close-issue-message: "This issue was closed because it has been inactive for 14 days since being marked as stale."
+          stale-issue-message: "This issue is waiting for a response. Please reply within the next 14 days to keep it open."
+          close-issue-message: "This issue was closed after 14 days without activity following the reminder."
           days-before-pr-stale: 28
+          days-before-pr-close: 28
           exempt-draft-pr: true
-          exempt-pr-labels: "pending"
           stale-pr-label: "stale"
-          close-pr-label: "wontfix"
-          stale-pr-message: "This PR is stale because it has been open for 1 month with no activity. In 14 days it is going to be closed."
-          close-pr-message: "This PR was closed because it has been inactive for 14 days since being marked as stale."
+          stale-pr-message: "This pull request is waiting for a response. Please reply within the next 28 days to keep it open."
+          close-pr-message: "This pull request was closed after 28 days without activity following the reminder."
           repo-token: ${{ secrets.GITHUB_TOKEN }}

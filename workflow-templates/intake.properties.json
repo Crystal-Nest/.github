@@ -1,0 +1,5 @@
+{
+  "name": "Issue and pull request intake",
+  "description": "Acknowledges contributors and copies mod issue form values into organization issue fields.",
+  "categories": ["Crystal Nest"]
+}

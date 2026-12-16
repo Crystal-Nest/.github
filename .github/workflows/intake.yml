@@ -1,0 +1,100 @@
+name: Issue and pull request intake
+
+on:
+  workflow_call:
+    inputs:
+      copy-issue-fields:
+        description: Copy mod issue form selections into organization issue fields
+        type: boolean
+        default: false
+
+jobs:
+  acknowledge:
+    if: >-
+      github.event.action == 'opened' &&
+      github.event.repository.name != 'internal-organization' &&
+      github.event.sender.type != 'Bot' &&
+      !contains(fromJSON('["OWNER", "MEMBER"]'), (github.event.issue || github.event.pull_request).author_association)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: crystal-nest-acknowledge-${{ github.repository_id }}-${{ github.event.issue.number || github.event.pull_request.number }}
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const item = context.payload.issue ?? context.payload.pull_request;
+            const marker = '<!-- crystal-nest-intake-acknowledgment -->';
+            const issue = { ...context.repo, issue_number: item.number };
+            const comments = github.paginate.iterator(github.rest.issues.listComments, { ...issue, per_page: 100 });
+            for await (const { data } of comments) {
+              if (data.some(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker))) {
+                return;
+              }
+            }
+
+            const message = context.payload.pull_request?.draft
+              ? "Thanks for sharing your work in progress! It will be reviewed once it's marked ready. Please allow some time for a response after that. Feel free to add testing notes or questions here as the change takes shape."
+              : "Thanks for taking the time to put this together! It will be reviewed soon. Please allow some time for a response. You're welcome to add any updates here in the meantime.";
+            await github.rest.issues.createComment({ ...issue, body: message + '\n\n' + marker });
+
+  copy-issue-fields:
+    if: >-
+      inputs.copy-issue-fields &&
+      github.repository_owner == 'Crystal-Nest' &&
+      github.event_name == 'issues' &&
+      github.event.action == 'opened'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: crystal-nest-issue-fields-${{ github.repository_id }}-${{ github.event.issue.number }}
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            // These IDs belong to the Crystal Nest organization issue fields.
+            const fields = {
+              'Affected loaders': { id: 51502777, options: ['Fabric', 'NeoForge'] },
+              Usage: { id: 51502778, options: ['Using the mod', 'Using the API'] },
+              Side: { id: 51502787, options: ['Client', 'Server'] }
+            };
+            const issue = context.payload.issue;
+            const parameters = {
+              ...context.repo,
+              issue_number: issue.number,
+              headers: { 'X-GitHub-Api-Version': '2026-03-10' }
+            };
+            const allowedHeadings = {
+              Bug: ['Affected loaders', 'Usage', 'Side'],
+              Compatibility: ['Affected loaders', 'Usage', 'Side'],
+              Feature: ['Usage'],
+              Question: ['Affected loaders', 'Usage', 'Side']
+            };
+            const type = issue.type ?? (await github.rest.issues.get(parameters)).data.type;
+            const headings = allowedHeadings[type?.name] ?? [];
+            const sections = (issue.body ?? '').replace(/\r\n/g, '\n').split(/^### /m).slice(1);
+            const values = [];
+            for (const heading of headings) {
+              const matching = sections.filter(section => section.startsWith(heading + '\n'));
+              if (matching.length === 1) {
+                const answer = matching[0].slice(heading.length).trim();
+                const options = [...new Set(answer.split(',').map(option => option.trim()))];
+                const field = fields[heading];
+                if (options.every(option => field.options.includes(option))) {
+                  values.push({ field_id: field.id, value: options });
+                }
+              }
+            }
+
+            if (values.length > 0) {
+              const route = '/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values';
+              const existing = await github.paginate('GET ' + route, { ...parameters, per_page: 100 });
+              const existingIds = new Set(existing.map(field => field.issue_field_id));
+              const missing = values.filter(field => !existingIds.has(field.field_id));
+              if (missing.length > 0) {
+                await github.request('POST ' + route, { ...parameters, issue_field_values: missing });
+              }
+            }

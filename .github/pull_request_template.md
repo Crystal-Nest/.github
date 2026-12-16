@@ -1,29 +1,32 @@
-## Type of change
+## Aim
 
-Please select the option(s) that are relevant.  
-To select an option, change `[ ]` to `[x]`.
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Compatibility
+- [ ] Documentation
+- [ ] Localization
+- [ ] Maintenance task
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Documentation enhancement (documentation related update)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] This change requires a documentation update
+## Impact
 
-# Description
+- [ ] Breaking API change
+- [ ] Breaking change for users
+- [ ] Documentation update needed
 
-Describe the reason behind your changes, including relevant motivation and context.  
-If applicable, link the issue that this PR would fix (to link and issue, simply write `#N` where `N` is the issue number)
+Describe what breaks or needs a documentation update, when applicable.
 
-# Changes summary
+## Description
 
-Please include a detailed summary of the changes.
+Explain why the change is needed and link the related issue when applicable.
 
-# How Has This Been Tested?
+## Changes summary
 
-Please describe the tests that you ran to verify your changes.  
-Provide instructions to reproduce, and include your relevant setup.
+Summarize what changed.
 
-# Guidelines:
+## Testing
 
-Please check the element below.  
-- [ ] I have read and thoroughly followed the [contributing guidelines](https://github.com/Crystal-Nest/.github/blob/main/.github/CONTRIBUTING.md), and my code abides by this project's [code style](https://github.com/Crystal-Nest/.github/blob/main/.github/CONTRIBUTING.md#code-style).
+Describe your setup, steps, and results. Include which Minecraft versions, loaders, and sides you tested.
+
+## Guidelines
+
+Follow the [contribution guide](https://github.com/Crystal-Nest/.github/blob/main/.github/CONTRIBUTING.md).

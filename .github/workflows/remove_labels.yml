@@ -1,14 +1,10 @@
-name: Remove Labels From Closed Items
+name: Preserve legacy labels for migration
 on:
   workflow_call:
 
 jobs:
-  label_issues:
+  preserve-labels:
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
-      pull-requests: write
+    permissions: {}
     steps:
-      - uses: andymckay/labeler@1.0.4
-        with:
-          remove-labels: "highest priority, high priority, medium priority, low priority, no priority, pending"
+      - run: echo "Legacy label assignments are kept for the GitHub standards migration."

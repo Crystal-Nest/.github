@@ -1,23 +1,71 @@
 name: ❓ Question
-description: Ask a question about this mod
-labels: ["question", "medium priority"]
-assignees: ["Crystal-Spider"]
+description: Ask a question about this mod.
+type: Question
+assignees:
+  - Crystal-Spider
 body:
-- type: checkboxes
-  attributes:
-    label: I have confirmed no other issue asks the same question
-    description: Please search if an issue already exists for the question you're asking.
-    options:
-    - label: I have searched for existing issues
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same question.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would you like to know about this mod?
+      placeholder: e.g. Does this mod work in existing worlds?
+    validations:
       required: true
-- type: textarea
-  attributes:
-    label: Question
-    description: Ask a question about this mod.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Additional context
-    description: |
-      Insert here anything that will give us more context about the question you're asking.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Describe your setup, what you tried, or the documentation that prompted the question.
+      placeholder: e.g. I have an existing Survival world that I play in singleplayer.
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: >-
+        Enter one or more versions this question applies to, separated by commas.
+        Use 26.1.x for any 26.1 patch, 26.x for any 26 release, or all for every version.
+      placeholder: e.g. 26.1.1, 26.2.x
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: >-
+        Enter one or more versions this question applies to, separated by commas.
+        Use 2.1.x for any 2.1 patch, 2.x for any 2 release, or all for every version.
+      placeholder: e.g. 2.0.1, 2.1.x
+  - type: dropdown
+    id: affected-loaders
+    attributes:
+      label: Affected loaders
+      description: For a question about a specific loader, select the loaders it concerns.
+      multiple: true
+      options:
+        - Fabric
+        - NeoForge
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Usage
+      description: Select how you use the mod or plan to use it.
+      multiple: true
+      options:
+        - Using the mod
+        - Using the API
+  - type: dropdown
+    id: side
+    attributes:
+      label: Side
+      description: For a question about a specific setup, select where the mod is installed.
+      multiple: true
+      options:
+        - Client
+        - Server

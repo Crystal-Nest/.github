@@ -1,46 +1,101 @@
-name: 🔄 Compatibility request 
-description: File a compatibility request
-labels: ["compatibility", "medium priority"]
-assignees: ["Crystal-Spider"]
+name: 🧩 Compatibility request
+description: Request support for using this mod with another mod.
+type: Compatibility
+assignees:
+  - Crystal-Spider
 body:
-- type: checkboxes
-  attributes:
-    label: I have confirmed no other issue asks for this
-    description: Please search if an issue already exists for the compatibility you wish for.
-    options:
-    - label: I have searched for existing issues
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same compatibility request.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: input
+    id: other-mod
+    attributes:
+      label: Other mod
+      description: Enter the name of the other mod.
+      placeholder: e.g. Sodium
+    validations:
       required: true
-- type: input
-  attributes:
-    label: Other mod
-    description: |
-      Other mod you wish to be compatible.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Current behavior
-    description: A concise description of the current behavior.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Desired behavior
-    description: A concise description of what you'd like to happen.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Stacktrace and logs
-    description: |
-      Optionally paste here a link to [pastebin](https://pastebin.com/) with the crash-report/log.
-    placeholder: |
-      Under your Minecraft instance folder:
-      
-      - The crash-report is located in the "crash-reports" folder.
-      - The latest log is located in the "logs" folder under.
-- type: textarea
-  attributes:
-    label: Additional context
-    description: |
-      Insert here anything that will give us more context about the compatibility you wish for.
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: Describe what happens when you use the mods together or what currently prevents you from doing so.
+      placeholder: e.g. The game freezes when I open a world with both mods installed.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-behavior
+    attributes:
+      label: Desired behavior
+      description: Describe how the two mods should work together.
+      placeholder: e.g. The world loads and I can move around with both mods installed.
+    validations:
+      required: true
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: >-
+        Enter one or more versions this issue applies to, separated by commas.
+        Use 26.1.x for any 26.1 patch, 26.x for any 26 release, or all for every version.
+      placeholder: e.g. 26.1.1, 26.2.x
+    validations:
+      required: true
+  - type: dropdown
+    id: affected-loaders
+    attributes:
+      label: Affected loaders
+      description: Select the loaders the request applies to.
+      multiple: true
+      options:
+        - Fabric
+        - NeoForge
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Usage
+      description: Select how you use this mod or plan to use it with the other mod.
+      multiple: true
+      options:
+        - Using the mod
+        - Using the API
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Side
+      description: Select where the mods are installed or where you need compatibility.
+      multiple: true
+      options:
+        - Client
+        - Server
+    validations:
+      required: true
+  - type: textarea
+    id: other-mod-details
+    attributes:
+      label: Other mod link and version
+      description: Paste the other mod's project link. If you tested the mods together, include the version of the other mod you used.
+      placeholder: |-
+        Project page: https://modrinth.com/mod/sodium
+        Other mod version: 0.6.13
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: Attach or link the logs from a run with both mods installed and any crash report it produced.
+      placeholder: e.g. logs/latest.log and the crash report from crash-reports/
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add screenshots, recordings, or configuration settings from the setup with both mods.
+      placeholder: e.g. A screenshot of the loading screen where the game freezes.

@@ -1,31 +1,68 @@
 name: 🌐 Localization
-description: File a new translation or a correction for an existing one
-title: Localization for [lang-tag]
-labels: localization
-assignees: Crystal-Spider
-
+description: Report a missing or incorrect translation, or request a new language.
+type: Localization
+assignees:
+  - Crystal-Spider
 body:
-- type: input
-  attributes:
-    label: Language
-    description: English name of the language for which you want to provide a translation
-  validations:
-    required: true
-- type: input
-  attributes:
-    label: Current translation
-    description: Current translation for that language or "-" if there's none
-  validations:
-    required: true
-- type: input
-  attributes:
-    label: Proposed translation
-    description: Insert your translation proposal
-  validations:
-    required: true
-- type: input
-  attributes:
-    label: Reason
-    description: Insert the reason for the change or "new language" if there was no previous translation
-  validations:
-    required: true
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same localization request.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Enter the name of the language.
+      placeholder: e.g. Italian
+    validations:
+      required: true
+  - type: textarea
+    id: translation-request
+    attributes:
+      label: What needs translating or correcting?
+      description: Describe the text and where it appears. For a new language, say whether the request covers the whole mod or specific text.
+      placeholder: e.g. The Sort button on the chest screen still appears in English when Minecraft is set to Italian.
+    validations:
+      required: true
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: >-
+        Enter one or more versions this issue applies to, separated by commas.
+        Use 26.1.x for any 26.1 patch, 26.x for any 26 release, or all for every version.
+      placeholder: e.g. 26.1.1, 26.2.x
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: >-
+        Enter one or more versions this issue applies to, separated by commas.
+        Use 2.1.x for any 2.1 patch, 2.x for any 2 release, or all for every version.
+      placeholder: e.g. 2.0.1, 2.1.x
+    validations:
+      required: true
+  - type: textarea
+    id: current-text
+    attributes:
+      label: Current text
+      description: If text appears in the game, paste it as shown.
+      placeholder: e.g. Sort
+  - type: textarea
+    id: suggested-translation
+    attributes:
+      label: Suggested translation
+      description: Paste your suggested wording or a link to a translation file.
+      placeholder: e.g. Ordina
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add a screenshot showing the text, or provide the translation key if you know it.
+      placeholder: e.g. A screenshot of the chest screen with the Sort button circled.

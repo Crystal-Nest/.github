@@ -1,89 +1,124 @@
-name: 🐞 Bug report 
-description: File a bug report
-labels: ["bug", "medium priority"]
-assignees: ["Crystal-Spider"]
+name: 🐞 Bug report
+description: Report a problem with this mod.
+type: Bug
+assignees:
+  - Crystal-Spider
 body:
-- type: checkboxes
-  attributes:
-    label: I have confirmed no other issue reports this bug
-    description: Please search if an issue already exists for the bug you've encountered.
-    options:
-    - label: I have searched for existing issues
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same problem.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: Describe what happened.
+      placeholder: e.g. The game freezes when I open a world.
+    validations:
       required: true
-- type: checkboxes
-  attributes:
-    label: I have confirmed the mod is installed on the proper side
-    description: Please make sure the mod is installed on the specified side (e.g. server&client, server, client).
-    options:
-    - label: I have installed the mod properly
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen.
+      placeholder: e.g. The world loads and I can move around.
+    validations:
       required: true
-- type: textarea
-  attributes:
-    label: Current behavior
-    description: A concise description of what you're experiencing.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Expected behavior
-    description: A concise description of what you expected to happen.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Steps to reproduce
-    description: Steps to reproduce the behavior.
-    placeholder: |
-      1. With this config...
-      2. Enter a world...
-      3. Do this...
-      4. Bug happens...
-- type: input
-  attributes:
-    label: Minecraft version
-    description: |
-      Minecraft version you're on.
-    placeholder: |
-      E.g. 1.20.4
-  validations:
-    required: true
-- type: input
-  attributes:
-    label: Mod loader version
-    description: |
-      Mod loader name and its version. 
-    placeholder: |
-      E.g. Fabric 0.15.7
-  validations:
-    required: true
-- type: input
-  attributes:
-    label: Mod version
-    description: |
-      Mod version used.
-    placeholder: |
-      E.g. 1.0.0.0
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Other mods
-    description: |
-      Write a list of other mods installed or "None" if no other mods are installed.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Stacktrace and logs
-    description: |
-      Optionally paste here a link to [pastebin](https://pastebin.com/) with the crash-report/log.
-    placeholder: |
-      Under your Minecraft instance folder:
-      
-      - The crash-report is located in the "crash-reports" folder.
-      - The latest log is located in the "logs" folder under.
-- type: textarea
-  attributes:
-    label: Additional context
-    description: |
-      Insert here anything that will give us more context about the issue you are encountering.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that trigger the problem, if known.
+      placeholder: |-
+        1. Start Minecraft with the mod installed.
+        2. Open a world.
+        3. Wait for the world to load.
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: >-
+        Enter one or more versions this issue applies to, separated by commas.
+        Use 26.1.x for any 26.1 patch, 26.x for any 26 release, or all for every version.
+      placeholder: e.g. 26.1.1, 26.2.x
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: >-
+        Enter one or more versions this issue applies to, separated by commas.
+        Use 2.1.x for any 2.1 patch, 2.x for any 2 release, or all for every version.
+      placeholder: e.g. 2.0.1, 2.1.x
+    validations:
+      required: true
+  - type: dropdown
+    id: affected-loaders
+    attributes:
+      label: Affected loaders
+      description: Select the loaders on which you encountered the problem.
+      multiple: true
+      options:
+        - Fabric
+        - NeoForge
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Usage
+      description: Select how you were using the mod when the problem occurred.
+      multiple: true
+      options:
+        - Using the mod
+        - Using the API
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Side
+      description: Select where the mod is installed in the setup that has the problem.
+      multiple: true
+      options:
+        - Client
+        - Server
+    validations:
+      required: true
+  - type: checkboxes
+    id: installation
+    attributes:
+      label: Check the installation
+      description: Check the mod's installation instructions for your setup.
+      options:
+        - label: I have confirmed the mod is installed on the required side(s).
+          required: true
+  - type: input
+    id: loader-version
+    attributes:
+      label: Loader version
+      description: If known, enter the version of each loader you selected.
+      placeholder: e.g. Fabric 0.16.14
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other mods
+      description: List the other mods installed in the setup where the problem occurred.
+      placeholder: e.g. Sodium 0.6.13, Mod Menu 11.0.3
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: Attach or link the logs from the run where the problem occurred and any crash report it produced.
+      placeholder: e.g. logs/latest.log and the crash report from crash-reports/
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add screenshots, recordings, or configuration settings for the setup where the problem occurred.
+      placeholder: e.g. A screenshot of the loading screen where the game freezes.
