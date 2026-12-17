@@ -1,0 +1,49 @@
+name: Clear Priority on closed issues
+
+on:
+  workflow_call:
+    inputs:
+      closed-issue-numbers:
+        description: JSON list of issue numbers closed by the follow-up workflow
+        type: string
+        default: '[]'
+
+jobs:
+  clear-priority:
+    if: >-
+      github.repository_owner == 'Crystal-Nest' &&
+      ((github.event_name == 'issues' && github.event.action == 'closed') || inputs.closed-issue-numbers != '[]')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          CLOSED_ISSUE_NUMBERS: ${{ inputs.closed-issue-numbers }}
+        with:
+          script: |
+            const issueNumbers = context.eventName === 'issues'
+              ? [context.payload.issue.number]
+              : JSON.parse(process.env.CLOSED_ISSUE_NUMBERS);
+
+            for (const issueNumber of new Set(issueNumbers)) {
+              const parameters = {
+                ...context.repo,
+                issue_number: issueNumber,
+                headers: { 'X-GitHub-Api-Version': '2026-03-10' }
+              };
+              const { data: issue } = await github.rest.issues.get(parameters);
+              if (issue.state === 'closed' && !issue.pull_request) {
+                try {
+                  await github.request('DELETE /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}', {
+                    ...parameters,
+                    issue_field_id: 51523160
+                  });
+                } catch (error) {
+                  // A blank Priority has no field value to delete.
+                  if (error.status !== 404) {
+                    throw error;
+                  }
+                }
+              }
+            }
