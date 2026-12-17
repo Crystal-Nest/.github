@@ -1,13 +1,12 @@
-name: Close Inactive Issue
+name: Follow up on items waiting for the author
 
 on:
   schedule:
-  - cron: "00 00 * * *"
-     
+    - cron: "00 00 * * *"
+
 jobs:
-  call-analyze-workflow:
+  follow-up:
     permissions:
       issues: write
       pull-requests: write
-    uses: crystal-nest/.github/.github/workflows/close_issue.yml@main
-    secrets: inherit 
+    uses: Crystal-Nest/.github/.github/workflows/close_issue.yml@main

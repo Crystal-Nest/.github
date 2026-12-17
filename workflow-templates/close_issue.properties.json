@@ -1,12 +1,7 @@
 {
-  "name": "Close Inactive Issues Workflow",
-  "description": "Closes inactive issue automatically",
+  "name": "Follow up on items waiting for the author",
+  "description": "Reminds the author and closes inactive issues and ready pull requests labeled waiting for author.",
   "categories": [
     "Crystal Nest"
-  ],
-  "filePatterns": [
-    "package.json$",
-    "^Dockerfile",
-    ".*\\.md$"
   ]
 }
