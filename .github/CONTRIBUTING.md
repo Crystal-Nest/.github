@@ -29,7 +29,7 @@ An acknowledgment confirms that a new report or contribution is queued for vetti
 | Todo | The item is available to work on. |
 | Pending | Work is waiting on a reply or other dependency. |
 | In Progress | Work is underway. |
-| Done | The issue or PR is closed, or the PR has been merged. Check the item for its outcome. |
+| Done | Triage or work on the card has ended. Check the item itself for its closure or merge outcome. |
 
 | Label | Meaning |
 | --- | --- |
@@ -38,7 +38,7 @@ An acknowledgment confirms that a new report or contribution is queued for vetti
 | `works as intended` | The reported behavior is expected. |
 | `stale` | A waiting item received a reminder and its closure grace period has started. |
 
-The Project shows the item title, status, assignees, labels, and linked pull requests. Check the issue's closure reason or the mod changelog for the outcome.
+Check the issue's closure reason or the mod changelog for the outcome.
 
 | Field | Meaning |
 | --- | --- |
@@ -47,6 +47,12 @@ The Project shows the item title, status, assignees, labels, and linked pull req
 | Affected loaders | Fabric, NeoForge, or both. |
 | Usage | Using the mod, using the API, or both. |
 | Side | Client, Server, or both. |
+| Title and Repository | Identify the item and its repository. |
+| Status and Labels | Track progress and record the reason an item is waiting or closed. |
+| Assignees and Reviewers | Show who is assigned to the work and who has been asked to review a PR. |
+| Linked pull requests | Show PRs linked to the issue. |
+| Parent issue and Sub-issues progress | Show where the issue belongs in a larger task and how its sub-issues are progressing. |
+| Created, Updated, and Closed | Show the item's dates. |
 
 ## Project setup
 
@@ -61,6 +67,8 @@ Use UTF-8, two-space indentation and continuation indentation, and a final newli
 - In Java and Groovy, use braces for every control body. Put opening braces at the end of the declaration or statement and keep `else`, `catch` and `finally` on the same line as the preceding closing brace. Put nonempty method bodies on separate lines.
 - When a Java signature or call needs wrapping, put the first argument or parameter on a new line, put each entry on its own line, and put the closing parenthesis on its own line. Keep short call chains inline. Align multiline binary expressions and put each top-level operand on its own line when a boolean expression wraps.
 - Use individual imports. Group `javax` and `java` after other regular imports and put static imports in their own group. The scheme uses wildcard thresholds of ten classes and five static names.
+- Use `UpperCamelCase` for Java types, `lowerCamelCase` for members and parameters, and `UPPER_SNAKE_CASE` for constants. Favor positive conditions that enclose the work they govern. Use imported names in executable code and put string literals on the receiver side of equality checks.
 - Document Java types, methods and fields with meaningful multiline Javadoc. Separate the description from tags with a blank Javadoc line. Document parameter, return and exception contracts where applicable. Use `{@link ...}` for references and `{@code ...}` for literals. Omit Javadoc on no-argument constructors, and document other constructors with parameter tags.
+- Write Javadoc in the present tense and end descriptions and tag text with periods. Use `<br>` for rendered line breaks and start new paragraphs with `<p>` on its own source line. Overrides can inherit their Javadoc when the contract is unchanged.
 - Keep Mixin annotations and signatures on one line even when they exceed the usual limit. Name handlers by operation and target, use the target's parameter names, and document the injection location and behavior. Describe shadowed members with a link to the original member.
 - Use the scheme for formatting and apply the Javadoc, Mixin and wrap exceptions during review. Preserve existing file structure when making focused edits.
