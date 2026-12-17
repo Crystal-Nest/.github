@@ -135,12 +135,3 @@ Ordinary imports and builds require neither Git history nor a release property.
 They consume their declared `inputs`, not the original dispatch event. The full
 release does not call these as separate jobs, preserving its build workspace.
 Standalone version updates also accept `dry_run`.
-
-## Validation
-
-Run `python3 -m unittest discover -s tests -v` to test version policies, disabled
-checks, literal input handling, dry-run behavior, publication ordering, failure
-handling, branch races, and artifact integrity. Tests use temporary local Git
-repositories, a simulated Gradle runner, and mocked Modrinth requests; they do
-not publish remotely. README tests cover destination overrides, FER video
-replacement, unchanged descriptions, dry-run previews, and API failures.
