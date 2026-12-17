@@ -1,0 +1,12 @@
+name: Update issue and pull request triage
+
+on:
+  pull_request_target:
+    types: [unlabeled]
+
+jobs:
+  triage:
+    if: github.event.label.name == 'waiting for author'
+    permissions:
+      issues: write
+    uses: ./.github/workflows/triage.yml

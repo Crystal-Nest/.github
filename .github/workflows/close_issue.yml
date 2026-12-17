@@ -6,11 +6,14 @@ jobs:
   close-issues:
     if: github.event.repository.name != 'internal-organization'
     runs-on: ubuntu-latest
+    outputs:
+      closed-issue-numbers: ${{ steps.closed-issue-numbers.outputs.result }}
     permissions:
       issues: write
       pull-requests: write
     steps:
-      - uses: actions/stale@v10
+      - id: stale
+        uses: actions/stale@v10
         with:
           remove-stale-when-updated: true
           ignore-updates: false
@@ -28,3 +31,22 @@ jobs:
           stale-pr-message: "This pull request is waiting for a response. Please reply within the next 28 days to keep it open."
           close-pr-message: "This pull request was closed after 28 days without activity following the reminder."
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - id: closed-issue-numbers
+        if: ${{ !cancelled() && steps.stale.outputs.closed-issues-prs != '' }}
+        uses: actions/github-script@v8
+        env:
+          CLOSED_ITEMS: ${{ steps.stale.outputs.closed-issues-prs }}
+        with:
+          script: |
+            return JSON.parse(process.env.CLOSED_ITEMS)
+              .filter(item => !item.pull_request)
+              .map(issue => issue.number);
+
+  clear-priority:
+    needs: close-issues
+    if: ${{ !cancelled() && needs.close-issues.outputs.closed-issue-numbers != '' && needs.close-issues.outputs.closed-issue-numbers != '[]' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/triage.yml
+    with:
+      closed-issue-numbers: ${{ needs.close-issues.outputs.closed-issue-numbers }}
