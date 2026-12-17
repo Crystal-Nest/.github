@@ -1,0 +1,31 @@
+name: Clear the stale label after waiting ends
+
+on:
+  workflow_call:
+
+jobs:
+  clear-stale:
+    if: >-
+      github.repository_owner == 'Crystal-Nest' &&
+      github.event.repository.name != 'internal-organization' &&
+      github.event.action == 'unlabeled' &&
+      github.event.label.name == 'waiting for author'
+    runs-on: ubuntu-latest
+    # The caller grants the label permission for the item type.
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const item = context.payload.issue ?? context.payload.pull_request;
+            const parameters = { ...context.repo, issue_number: item.number };
+            const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, parameters);
+            const names = new Set(labels.map(label => label.name.toLowerCase()));
+            if (!names.has('waiting for author') && names.has('stale')) {
+              try {
+                await github.rest.issues.removeLabel({ ...parameters, name: 'stale' });
+              } catch (error) {
+                if (error.status !== 404) {
+                  throw error;
+                }
+              }
+            }

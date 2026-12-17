@@ -9,6 +9,12 @@ on:
         default: false
 
 jobs:
+  clear-stale-pull-request:
+    if: github.event_name == 'pull_request_target' && github.event.action == 'unlabeled'
+    permissions:
+      pull-requests: write
+    uses: ./.github/workflows/clear_stale.yml
+
   acknowledge:
     if: >-
       github.event.action == 'opened' &&

@@ -1,5 +1,5 @@
 {
-  "name": "Update issue and pull request triage",
+  "name": "Update issue triage",
   "description": "Clears Priority when an issue closes and stale when waiting for author is removed.",
   "categories": [
     "Crystal Nest"

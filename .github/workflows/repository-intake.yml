@@ -2,7 +2,7 @@ name: Issue and pull request intake
 
 on:
   pull_request_target:
-    types: [opened]
+    types: [opened, unlabeled]
 
 jobs:
   intake:

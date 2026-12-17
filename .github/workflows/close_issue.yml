@@ -47,6 +47,6 @@ jobs:
     if: ${{ !cancelled() && needs.close-issues.outputs.closed-issue-numbers != '' && needs.close-issues.outputs.closed-issue-numbers != '[]' }}
     permissions:
       issues: write
-    uses: ./.github/workflows/triage.yml
+    uses: ./.github/workflows/clear_priority.yml
     with:
       closed-issue-numbers: ${{ needs.close-issues.outputs.closed-issue-numbers }}
