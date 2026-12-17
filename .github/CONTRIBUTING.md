@@ -43,7 +43,7 @@ Check the issue's closure reason or the mod changelog for the outcome.
 | Field | Meaning |
 | --- | --- |
 | Type | The issue's purpose. Maintainers use Task for internal work. |
-| Priority | The review priority for issues and PRs. It starts blank and can be set to Highest, High, Medium, Low, or None. None means the maintainer has reviewed and deliberately set the work aside. |
+| Priority | The public priority in the issue sidebar. It starts blank and can be set to Highest, High, Medium, Low, or None. None means the maintainer has reviewed and deliberately set the issue aside. |
 | Affected loaders | Fabric, NeoForge, or both. |
 | Usage | Using the mod, using the API, or both. |
 | Side | Client, Server, or both. |
